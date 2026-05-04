@@ -1,0 +1,22 @@
+traffic:
+  mode: "bursty_mixed"
+  description: "Mixed burst process with fixed windows plus bounded random jitter."
+
+flow:
+  source_selection: "uniform_random"
+  destination_selection: "uniform_random_exclude_source"
+  packet_size_bytes: 1200
+
+arrival:
+  baseline_rate_pkt_per_s_per_source: 5.0
+  burst_multiplier: 5.0
+  burst_duration_s: 90
+  burst_period_s: 600
+  burst_period_jitter_ratio: 0.10
+  burst_window_mode: "fixed_plus_jitter"
+
+queue:
+  queue_capacity_packets: 200
+  no_action_policy: "hold_and_retry_next_slice"
+  drop_policy: "tail_drop_on_overflow"
+

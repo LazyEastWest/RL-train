@@ -1,0 +1,38 @@
+scenario:
+  name: iridium_mvp
+  description: "Walker-delta inspired Iridium-like LEO constellation for dynamic routing study."
+
+earth:
+  radius_km: 6371.0
+  mu_km3_s2: 398600.4418
+
+constellation:
+  total_satellites: 66
+  orbital_planes: 6
+  sats_per_plane: 11
+  phase_factor_f: 2
+  altitude_km: 789.0
+  inclination_deg: 86.4
+  walker_type: "delta"
+
+time:
+  time_step_s: 10
+  simulation_horizon_s: 6000
+  num_time_slices: 600
+  num_time_slices_rule: "K = T_sim / time_step_s"
+
+visibility:
+  rule: "los_plus_distance"
+  max_link_distance_km: 5000.0
+  los_required: true
+
+link_model:
+  frequency_hz: 2.2e10
+  bandwidth_hz: 2.0e7
+  tx_power_dbm: 33.0
+  tx_gain_dbi: 30.0
+  rx_gain_dbi: 30.0
+  noise_figure_db: 3.0
+  system_loss_db: 2.0
+  propagation_speed_km_s: 299792.458
+

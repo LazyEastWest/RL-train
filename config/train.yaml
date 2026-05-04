@@ -1,0 +1,36 @@
+algorithm:
+  name: "mappo_ctde"
+  actor_parameter_sharing: true
+  centralized_critic: true
+  rollout_mode: "on_policy"
+
+training:
+  episodes: 3000
+  random_seeds: [11, 22, 33, 44, 55]
+  gamma: 0.99
+  gae_lambda: 0.95
+  learning_rate: 3.0e-4
+  batch_size: 1024
+  rollout_steps: 2048
+  ppo_epochs: 10
+  clip_ratio: 0.2
+  max_grad_norm: 0.5
+  entropy_coef: 0.01
+  value_loss_coef: 0.5
+
+reward:
+  normalization: "running_mean_std"
+  loop_trigger: "edge_repeat"
+  weights:
+    goal: 5.0
+    delay: -1.0
+    loss: -2.0
+    loop: -1.5
+    progress: 0.8
+
+evaluation:
+  primary_metrics: ["p95_delay_ms", "pdr", "mean_delay_ms", "throughput_mbps"]
+  statistics: "ci95"
+  baselines: ["shortest_path", "min_hop", "load_aware"]
+  ablations: ["remove_r_loop", "remove_r_progress", "remove_queue_feature"]
+
